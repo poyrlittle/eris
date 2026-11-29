@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>26 Aralık'tan Bugüne • Eray ∞ Melis</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          sans: ['Inter', 'sans-serif'],
+        },
+        colors: {
+          velvet: '#14090d',
+          burgundy: '#240d15',
+          rosegold: '#e5a99c',
+          champagne: '#f6dfd8',
+          crimson: '#9e384e',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    background: radial-gradient(circle at 50% 15%, #2d101b 0%, #16080d 55%, #0c0407 100%);
+    color: #f6dfd8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .glass-card {
+    background: linear-gradient(145deg, rgba(43, 17, 27, 0.72), rgba(22, 8, 13, 0.85));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(229, 169, 156, 0.22);
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .counter-tile {
+    background: rgba(20, 7, 12, 0.65);
+    border: 1px solid rgba(229, 169, 156, 0.18);
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .counter-tile:hover {
+    transform: translateY(-2px);
+    border-color: rgba(229, 169, 156, 0.45);
+  }
+
+  .infinity-glow {
+    background: linear-gradient(135deg, #f6dfd8 0%, #e5a99c 50%, #c8707e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 16px rgba(229, 169, 156, 0.35));
+  }
+
+  .quote-fade {
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  /* 3D Flip Kart ve Mikro Animasyon Stilleri */
+  .perspective-1000 {
+    perspective: 1200px;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    min-height: 265px;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 1.25rem;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+
+  .envelope-seal {
+    background: radial-gradient(circle at 30% 30%, #e5a99c, #9e384e);
+    box-shadow: 0 8px 24px rgba(158, 56, 78, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    animation: pulseSeal 2.8s ease-in-out infinite;
+  }
+
+  @keyframes pulseSeal {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  .grid-card-item {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .grid-card-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(229, 169, 156, 0.48);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .particle {
+    position: fixed;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(229, 169, 156, 0.55) 0%, rgba(229, 169, 156, 0) 70%);
+    animation: floatUp linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(105vh) scale(0.8);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.6;
+    }
+    80% {
+      opacity: 0.45;
+    }
+    100% {
+      transform: translateY(-10vh) scale(1.15);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body class="flex items-center justify-center px-4 py-10 sm:py-14 relative">
+
+  <!-- Arka Plan Yumuşak Parıltı Partikülleri -->
+  <div id="particles-container" aria-hidden="true"></div>
+
+  <main class="glass-card relative z-10 w-full max-w-3xl rounded-3xl px-6 py-10 sm:px-12 sm:py-14 text-center">
+    
+    <!-- Üst Tarih Rozeti -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-rosegold/30 bg-rosegold/10 text-rosegold text-xs sm:text-sm tracking-[0.2em] uppercase font-medium mb-6">
+      <span>26 Aralık</span>
+      <span class="opacity-60">•</span>
+      <span>İlk Tanıştığımız Gün</span>
+    </div>
+
+    <!-- Başlık: Eray ∞ Melis -->
+    <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-wide text-champagne mb-3 flex items-center justify-center gap-3 sm:gap-5">
+      <span>Eray</span>
+      <span class="infinity-glow text-5xl sm:text-7xl font-normal leading-none select-none">&infin;</span>
+      <span>Melis</span>
+    </h1>
+
+    <p class="font-serif italic text-lg sm:text-xl text-rosegold/85 mb-9">
+      26 Aralık’tan beri kalbimde atan her saniyemiz...
+    </p>
+
+    <!-- Canlı Sayaç Izgarası -->
+    <section aria-label="İlişki Süresi Sayacı" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3.5 mb-10">
+      <div class="counter-tile rounded-2xl py-4 px-2">
+        <span id="years" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold leading-none mb-1.5">0</span>
+        <span class="block text-[11px] sm:text-xs uppercase tracking-[0.16em] text-champagne/65">Yıl</span>
+      </div>
+      <div class="counter-tile rounded-2xl py-4 px-2">
+        <span id="months" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold leading-none mb-1.5">0</span>
+        <span class="block text-[11px] sm:text-xs uppercase tracking-[0.16em] text-champagne/65">Ay</span>
+      </div>
+      <div class="counter-tile rounded-2xl py-4 px-2">
+        <span id="days" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold leading-none mb-1.5">0</span>
+        <span class="block text-[11px] sm:text-xs uppercase tracking-[0.16em] text-champagne/65">Gün</span>
+      </div>
+      <div class="counter-tile rounded-2xl py-4 px-2">
+        <span id="hours" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold leading-none mb-1.5">00</span>
+        <span class="block text-[11px] sm:text-xs uppercase tracking-[0.16em] text-champagne/65">Saat</span>
+      </div>
+      <div class="counter-tile rounded-2xl py-4 px-2">
+        <span id="mins" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold leading-none mb-1.5">00</span>
+        <span class="block text-[11px] sm:text-xs uppercase tracking-[0.16em] text-champagne/65">Dakika</span>
+      </div>
+      <div class="counter-tile rounded-2xl py-4 px-2">
+        <span id="secs" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold leading-none mb-1.5">00</span>
+        <span class="block text-[11px] sm:text-xs uppercase tracking-[0.16em] text-champagne/65">Saniye</span>
+      </div>
+    </section>
+
+    <!-- Zarif Ayırıcı -->
+    <div class="flex items-center justify-center gap-3 mb-8 opacity-60">
+      <span class="h-px w-14 bg-gradient-to-r from-transparent to-rosegold"></span>
+      <span class="text-rosegold text-sm">&hearts;</span>
+      <span class="h-px w-14 bg-gradient-to-l from-transparent to-rosegold"></span>
+    </div>
+
+    <!-- Eray'ın Melis'e İltifatları ve Sözleri -->
+    <section aria-label="Eray'ın Melis'e İltifatları" class="max-w-2xl mx-auto">
+      
+      <!-- Üst Kontrol Satırı: Başlık, Sürpriz Kart ve Görünüm Seçici -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4 px-1">
+        <div class="flex items-center gap-2">
+          <span class="text-xs uppercase tracking-[0.18em] text-rosegold/85 font-medium">Sana Notlarım</span>
+          <span id="fav-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-crimson/35 border border-rosegold/30 text-[11px] text-champagne">
+            <span>&hearts;</span><span id="fav-count">0</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-random" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-rosegold/35 bg-rosegold/10 text-rosegold hover:bg-rosegold/20 transition cursor-pointer">
+            <span>&#10024;</span>
+            <span>Sürpriz Not Çek</span>
+          </button>
+
+          <div class="inline-flex rounded-full bg-velvet/80 p-1 border border-rosegold/20">
+            <button id="btn-single" type="button" class="px-3 py-1 rounded-full text-xs font-medium bg-rosegold text-velvet transition cursor-pointer">
+              Kart Destesi
+            </button>
+            <button id="btn-all" type="button" class="px-3 py-1 rounded-full text-xs font-medium text-champagne/75 hover:text-champagne transition cursor-pointer">
+              Tümü (20)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategori Filtreleri -->
+      <div id="category-filters" class="flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-4">
+        <!-- JS ile doldurulacak -->
+      </div>
+
+      <!-- Tekli 3D Flip Kart Destesi Görünümü -->
+      <div id="single-view" class="space-y-4">
+        <div class="perspective-1000 w-full">
+          <div id="flip-card-inner" class="flip-card-inner cursor-pointer select-none" role="button" tabindex="0" aria-label="Kartı çevirmek için dokun">
+            
+            <!-- Ön Yüz: Zarf Kapağı -->
+            <div class="flip-card-face bg-gradient-to-br from-[#2a0f19] via-[#1c0910] to-[#13060a] border border-rosegold/30 p-6 sm:p-8 flex flex-col items-center justify-between shadow-2xl">
+              <div class="w-full flex items-center justify-between text-xs tracking-[0.2em] uppercase text-rosegold/75">
+                <span id="front-number">#01</span>
+                <span id="front-category" class="px-2.5 py-0.5 rounded-full border border-rosegold/25 bg-rosegold/10 text-[10px]">Sana Dair</span>
+              </div>
+
+              <div class="my-4 flex flex-col items-center">
+                <div class="envelope-seal w-14 h-14 rounded-full flex items-center justify-center text-champagne text-xl mb-3 border border-champagne/30">
+                  &infin;
+                </div>
+                <p id="front-salutation" class="font-serif italic text-2xl sm:text-3xl text-champagne mb-1">Güzelim’e Özel Not</p>
+                <p class="text-xs text-rosegold/75 tracking-wider">Açmak ve okumak için karta dokun</p>
+              </div>
+
+              <div class="w-full flex items-center justify-between text-[11px] text-champagne/45">
+                <span>Eray &infin; Melis</span>
+                <span>26 Aralık’tan Beri</span>
+              </div>
+            </div>
+
+            <!-- Arka Yüz: İltifat İçeriği -->
+            <div class="flip-card-face flip-card-back bg-gradient-to-br from-[#280f18] to-[#15070c] border border-rosegold/40 p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span id="quote-number" class="text-xs font-mono text-rosegold/70">#01</span>
+                  <span class="text-rosegold/40">&bull;</span>
+                  <span id="quote-tag" class="text-[11px] uppercase tracking-[0.2em] text-rosegold font-medium"></span>
+                </div>
+
+                <button id="btn-fav-single" type="button" aria-label="Favorilere ekle" class="w-9 h-9 rounded-full border border-rosegold/25 bg-velvet/70 flex items-center justify-center text-base text-rosegold/70 hover:text-rosegold hover:border-rosegold/60 transition cursor-pointer">
+                  &hearts;
+                </button>
+              </div>
+
+              <div class="my-3 flex-1 flex items-center justify-center px-1">
+                <p id="quote-text" class="quote-fade font-serif italic text-xl sm:text-2xl leading-relaxed text-champagne"></p>
+              </div>
+
+              <div class="pt-3 border-t border-rosegold/15 flex items-center justify-between text-xs text-rosegold/75">
+                <span class="font-serif italic">— Seni çok seven Eray &infin;</span>
+                <span class="text-[11px] text-champagne/45">Kapatmak için dokun</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Alt Gezinme Kontrolü -->
+        <div class="rounded-2xl bg-velvet/60 border border-rosegold/20 px-4 py-3 flex items-center justify-between gap-3">
+          <button id="prev-quote" type="button" class="px-4 py-2 rounded-xl border border-rosegold/25 text-xs sm:text-sm text-champagne/85 hover:bg-rosegold/15 hover:border-rosegold/50 transition cursor-pointer">
+            &larr; Önceki
+          </button>
+          <div class="flex flex-col items-center">
+            <span id="quote-counter" class="text-xs tracking-widest text-rosegold font-medium">1 / 20</span>
+            <span id="active-cat-label" class="text-[10px] text-champagne/50 mt-0.5">Tümü</span>
+          </div>
+          <button id="next-quote" type="button" class="px-4 py-2 rounded-xl border border-rosegold/25 text-xs sm:text-sm text-champagne/85 hover:bg-rosegold/15 hover:border-rosegold/50 transition cursor-pointer">
+            Sonraki &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Tüm İltifatlar Şık Izgara Görünümü -->
+      <div id="all-view" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left max-h-[460px] overflow-y-auto pr-1">
+        <!-- JS ile doldurulacak -->
+      </div>
+    </section>
+
+    <!-- İmza -->
+    <footer class="mt-10 pt-6 border-t border-rosegold/15">
+      <p class="font-serif italic text-lg sm:text-xl text-rosegold">
+        Seni her halinle çok seven Eray &infin;
+      </p>
+    </footer>
+
+  </main>
+
+<script>
+  // 26 Aralık 2025 00:00:00 itibarıyla canlı Yıl, Ay, Gün, Saat, Dakika, Saniye sayacı
+  const startDate = new Date(2025, 11, 26, 0, 0, 0);
+
+  function updateCounter() {
+    const now = new Date();
+    if (now < startDate) return;
+
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+    let hours = now.getHours() - startDate.getHours();
+    let mins = now.getMinutes() - startDate.getMinutes();
+    let secs = now.getSeconds() - startDate.getSeconds();
+
+    if (secs < 0) {
+      secs += 60;
+      mins--;
+    }
+    if (mins < 0) {
+      mins += 60;
+      hours--;
+    }
+    if (hours < 0) {
+      hours += 24;
+      days--;
+    }
+    if (days < 0) {
+      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+      days += prevMonth.getDate();
+      months--;
+    }
+    if (months < 0) {
+      months += 12;
+      years--;
+    }
+
+    document.getElementById('years').textContent = years;
+    document.getElementById('months').textContent = months;
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+  }
+
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  // Sohbetlerdeki samimi hitaplardan ve Eray'ın duygularından ilham alan 20 özel iltifat kartı
+  const compliments = [
+    {
+      id: 1,
+      category: "Sana Dair",
+      salutation: "Güzelim",
+      text: "“Sen benim başıma gelen en güzel şeysin güzelim; gözlerine her baktığımda dünyadaki bütün gürültü bir anda susuyor.”"
+    },
+    {
+      id: 2,
+      category: "Gece Notları",
+      salutation: "Bebeğim",
+      text: "“Sabah uyanınca aklıma ilk düşen de, gece gözlerimi kapatırken içimi ısıtan tek huzur da sensin bebeğim.”"
+    },
+    {
+      id: 3,
+      category: "Gülüşün & Gözlerin",
+      salutation: "Yavrum",
+      text: "“Gülüşün öyle güzel ki yavrum, en kötü günümü bile tek bir bakışınla aydınlatmaya yetiyor.”"
+    },
+    {
+      id: 4,
+      category: "Sana Dair",
+      salutation: "Her Şeyim",
+      text: "“Saçın dağınık da olsa, suratın asık da olsa, kahkahalarla gülsen de ben senin her haline ayrı ayrı tutuluyorum her şeyim.”"
+    },
+    {
+      id: 5,
+      category: "Bizim Hikâyemiz",
+      salutation: "Güzelim",
+      text: "“Yanındayken kendimi en güvende, en filtresiz ve en tamamlanmış hissettiğim tek yer senin yanın güzelim.”"
+    },
+    {
+      id: 6,
+      category: "Bizim Hikâyemiz",
+      salutation: "Bebeğim",
+      text: "“İyisiyle kötüsüyle ne yaşarsak yaşayalım, dönüp dolaşıp yine elini tutmak istediğim tek kişi sensin bebeğim.”"
+    },
+    {
+      id: 7,
+      category: "Bizim Hikâyemiz",
+      salutation: "Yavrum",
+      text: "“26 Aralık’ta hayatıma girdiğin o saniyeye binlerce kez şükürler olsun; seni her geçen gün daha çok seviyorum yavrum.”"
+    },
+    {
+      id: 8,
+      category: "Gülüşün & Gözlerin",
+      salutation: "Güzelim",
+      text: "“Gözlerinin içine her baktığımda sanki yıllardır aradığım o eve geri dönmüş gibi huzur buluyorum güzelim.”"
+    },
+    {
+      id: 9,
+      category: "Gece Notları",
+      salutation: "Her Şeyim",
+      text: "“Gecenin en sessiz saatinde bile telefonumda adını görmek kalbimin ritmini değiştirmeye yetiyor her şeyim.”"
+    },
+    {
+      id: 10,
+      category: "Sana Dair",
+      salutation: "Bebeğim",
+      text: "“Senin o çocuksu neşeni, bir şeye sevindiğinde gözlerinin parlamasını izlemek dünyadaki en güzel manzara bebeğim.”"
+    },
+    {
+      id: 11,
+      category: "Gülüşün & Gözlerin",
+      salutation: "Yavrum",
+      text: "“Sesini duyduğum an günün bütün yorgunluğu omuzlarımdan kalkıyor; sesin bile bana şifa gibi geliyor yavrum.”"
+    },
+    {
+      id: 12,
+      category: "Bizim Hikâyemiz",
+      salutation: "Güzelim",
+      text: "“Zor zamanlardan geçtiğimizde bile kalbimin tek pusulası hep sendin güzelim; senden vazgeçmeyi bir an bile düşünmedim.”"
+    },
+    {
+      id: 13,
+      category: "Sana Dair",
+      salutation: "Her Şeyim",
+      text: "“Seninle en sıradan bir sokakta yürümek bile bana dünyanın en özel tatili gibi hissettiriyor her şeyim.”"
+    },
+    {
+      id: 14,
+      category: "Gece Notları",
+      salutation: "Bebeğim",
+      text: "“Uykusuz kaldığımız o uzun gecelerde bile seninle konuşmak benim en sevdiğim alışkanlığım oldu bebeğim.”"
+    },
+    {
+      id: 15,
+      category: "Gülüşün & Gözlerin",
+      salutation: "Güzelim",
+      text: "“Kirpiklerinin gölgesinden dudaklarının kıvrımına kadar her detayın aklıma kazınmış durumda güzelim.”"
+    },
+    {
+      id: 16,
+      category: "Bizim Hikâyemiz",
+      salutation: "Yavrum",
+      text: "“Birlikte saçmaladığımız, kahkahalara boğulduğumuz o en doğal anlarımızı hiçbir şeye değişmem yavrum.”"
+    },
+    {
+      id: 17,
+      category: "Sana Dair",
+      salutation: "Bebeğim",
+      text: "“Sana sarıldığımda zaman dursun istiyorum bebeğim; çünkü kollarımın arasında bütün dünyam duruyor.”"
+    },
+    {
+      id: 18,
+      category: "Gece Notları",
+      salutation: "Güzelim",
+      text: "“Her gece yarın seni yeniden görecek olmanın, sesini duyacak olmanın heyecanıyla uyuyorum güzelim.”"
+    },
+    {
+      id: 19,
+      category: "Bizim Hikâyemiz",
+      salutation: "Her Şeyim",
+      text: "“26 Aralık’tan bugüne geçen her dakika seninle anlam kazandı; bundan sonraki tüm yıllarım da sadece senin olsun her şeyim.”"
+    },
+    {
+      id: 20,
+      category: "Sana Dair",
+      salutation: "Yavrum",
+      text: "“İyi ki benimsin, iyi ki yollarımız kesişmiş; seni kelimelerin yetmeyeceği kadar çok seviyorum yavrum.”"
+    }
+  ];
+
+  const categories = ["Tümü", "Sana Dair", "Gülüşün & Gözlerin", "Bizim Hikâyemiz", "Gece Notları", "Favoriler"];
+  let selectedCategory = "Tümü";
+  let currentIndex = 0;
+  let isFlipped = false;
+  let favorites = new Set(JSON.parse(localStorage.getItem('eray_melis_favs') || '[]'));
+
+  const flipCardInner = document.getElementById('flip-card-inner');
+  const frontNumberEl = document.getElementById('front-number');
+  const frontCategoryEl = document.getElementById('front-category');
+  const frontSalutationEl = document.getElementById('front-salutation');
+  const quoteNumberEl = document.getElementById('quote-number');
+  const quoteTagEl = document.getElementById('quote-tag');
+  const quoteTextEl = document.getElementById('quote-text');
+  const quoteCounterEl = document.getElementById('quote-counter');
+  const activeCatLabelEl = document.getElementById('active-cat-label');
+  const btnFavSingle = document.getElementById('btn-fav-single');
+  const favBadgeEl = document.getElementById('fav-badge');
+  const favCountEl = document.getElementById('fav-count');
+  const categoryFiltersEl = document.getElementById('category-filters');
+  const singleViewEl = document.getElementById('single-view');
+  const allViewEl = document.getElementById('all-view');
+  const btnSingle = document.getElementById('btn-single');
+  const btnAll = document.getElementById('btn-all');
+
+  function formatCardNo(num) {
+    return `#${String(num).padStart(2, '0')}`;
+  }
+
+  function getFilteredCompliments() {
+    if (selectedCategory === "Tümü") return compliments;
+    if (selectedCategory === "Favoriler") {
+      const favList = compliments.filter(c => favorites.has(c.id));
+      return favList.length > 0 ? favList : compliments;
+    }
+    return compliments.filter(c => c.category === selectedCategory);
+  }
+
+  function saveFavorites() {
+    localStorage.setItem('eray_melis_favs', JSON.stringify(Array.from(favorites)));
+    if (favorites.size > 0) {
+      favBadgeEl.classList.remove('hidden');
+      favCountEl.textContent = favorites.size;
+    } else {
+      favBadgeEl.classList.add('hidden');
+    }
+  }
+
+  function renderCategoryFilters() {
+    categoryFiltersEl.innerHTML = categories.map(cat => {
+      const isActive = cat === selectedCategory;
+      const disabledFav = cat === "Favoriler" && favorites.size === 0;
+      return `
+        <button type="button" data-cat="${cat}" ${disabledFav ? 'disabled' : ''} class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition cursor-pointer ${
+          isActive
+            ? 'bg-rosegold text-velvet font-semibold shadow-sm'
+            : disabledFav
+              ? 'bg-velvet/40 text-champagne/30 border border-rosegold/10 cursor-not-allowed'
+              : 'bg-velvet/70 text-champagne/75 border border-rosegold/20 hover:border-rosegold/45 hover:text-champagne'
+        }">
+          ${cat === "Favoriler" ? `♥ Favoriler (${favorites.size})` : cat}
+        </button>
+      `;
+    }).join('');
+
+    categoryFiltersEl.querySelectorAll('button[data-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedCategory = btn.getAttribute('data-cat');
+        currentIndex = 0;
+        isFlipped = false;
+        flipCardInner.classList.remove('is-flipped');
+        renderCategoryFilters();
+        renderQuote(0);
+        renderAllQuotes();
+      });
+    });
+  }
+
+  function updateSingleFavButton(id) {
+    const isFav = favorites.has(id);
+    if (isFav) {
+      btnFavSingle.classList.add('bg-crimson/40', 'border-rosegold', 'text-rosegold', 'scale-110');
+      btnFavSingle.classList.remove('bg-velvet/70', 'text-rosegold/70');
+    } else {
+      btnFavSingle.classList.remove('bg-crimson/40', 'border-rosegold', 'text-rosegold', 'scale-110');
+      btnFavSingle.classList.add('bg-velvet/70', 'text-rosegold/70');
+    }
+  }
+
+  function renderQuote(index, autoFlipOpen = false) {
+    const list = getFilteredCompliments();
+    if (index >= list.length) currentIndex = 0;
+    const item = list[currentIndex];
+
+    const applyContent = () => {
+      const cardNo = formatCardNo(item.id);
+      frontNumberEl.textContent = cardNo;
+      frontCategoryEl.textContent = item.category;
+      frontSalutationEl.textContent = `${item.salutation}’e Özel Not`;
+
+      quoteNumberEl.textContent = cardNo;
+      quoteTagEl.textContent = `${item.category} • ${item.salutation}`;
+      quoteTextEl.textContent = item.text;
+
+      quoteCounterEl.textContent = `${currentIndex + 1} / ${list.length}`;
+      activeCatLabelEl.textContent = selectedCategory;
+      updateSingleFavButton(item.id);
+
+      if (autoFlipOpen) {
+        setTimeout(() => {
+          isFlipped = true;
+          flipCardInner.classList.add('is-flipped');
+        }, 120);
+      }
+    };
+
+    if (isFlipped && !autoFlipOpen) {
+      isFlipped = false;
+      flipCardInner.classList.remove('is-flipped');
+      setTimeout(applyContent, 260);
+    } else {
+      applyContent();
+    }
+  }
+
+  function renderAllQuotes() {
+    const list = getFilteredCompliments();
+    allViewEl.innerHTML = list.map(item => {
+      const isFav = favorites.has(item.id);
+      return `
+        <div class="grid-card-item rounded-2xl bg-velvet/75 border border-rosegold/25 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-rosegold/75">${formatCardNo(item.id)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-rosegold/10 border border-rosegold/20 text-[10px] uppercase tracking-wider text-rosegold">${item.category}</span>
+              </div>
+              <button type="button" data-fav-id="${item.id}" aria-label="Favorile" class="w-8 h-8 rounded-full border flex items-center justify-center text-sm transition cursor-pointer ${
+                isFav
+                  ? 'bg-crimson/40 border-rosegold text-rosegold'
+                  : 'bg-velvet/70 border-rosegold/20 text-rosegold/60 hover:text-rosegold'
+              }">
+                &hearts;
+              </button>
+            </div>
+            <p class="font-serif italic text-lg sm:text-xl text-champagne leading-relaxed mb-4">${item.text}</p>
+          </div>
+          <div class="pt-2.5 border-t border-rosegold/15 flex items-center justify-between text-[11px] text-rosegold/75">
+            <span>${item.salutation}</span>
+            <span class="font-serif italic">— Eray &infin;</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    allViewEl.querySelectorAll('button[data-fav-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = Number(btn.getAttribute('data-fav-id'));
+        toggleFavorite(id);
+      });
+    });
+  }
+
+  function toggleFavorite(id) {
+    if (favorites.has(id)) {
+      favorites.delete(id);
+    } else {
+      favorites.add(id);
+    }
+    if (selectedCategory === "Favoriler" && favorites.size === 0) {
+      selectedCategory = "Tümü";
+      currentIndex = 0;
+    }
+    saveFavorites();
+    renderCategoryFilters();
+    const list = getFilteredCompliments();
+    if (list[currentIndex]) {
+      updateSingleFavButton(list[currentIndex].id);
+    }
+    renderAllQuotes();
+  }
+
+  // Kartı 3D çevirme (tıklama ve klavye desteği)
+  flipCardInner.addEventListener('click', () => {
+    isFlipped = !isFlipped;
+    flipCardInner.classList.toggle('is-flipped', isFlipped);
+  });
+
+  flipCardInner.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      isFlipped = !isFlipped;
+      flipCardInner.classList.toggle('is-flipped', isFlipped);
+    }
+  });
+
+  btnFavSingle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const list = getFilteredCompliments();
+    const currentItem = list[currentIndex];
+    if (currentItem) toggleFavorite(currentItem.id);
+  });
+
+  // Sürpriz Rastgele Not Çekme Butonu
+  document.getElementById('btn-random').addEventListener('click', () => {
+    // Eğer tümü görünümündeyse önce kart destesine geçir
+    if (singleViewEl.classList.contains('hidden')) {
+      btnSingle.click();
+    }
+    const list = getFilteredCompliments();
+    if (list.length > 1) {
+      let nextIdx = currentIndex;
+      while (nextIdx === currentIndex) {
+        nextIdx = Math.floor(Math.random() * list.length);
+      }
+      currentIndex = nextIdx;
+    }
+    isFlipped = false;
+    flipCardInner.classList.remove('is-flipped');
+    renderQuote(currentIndex, true);
+  });
+
+  document.getElementById('prev-quote').addEventListener('click', () => {
+    const list = getFilteredCompliments();
+    currentIndex = (currentIndex - 1 + list.length) % list.length;
+    renderQuote(currentIndex);
+  });
+
+  document.getElementById('next-quote').addEventListener('click', () => {
+    const list = getFilteredCompliments();
+    currentIndex = (currentIndex + 1) % list.length;
+    renderQuote(currentIndex);
+  });
+
+  btnSingle.addEventListener('click', () => {
+    singleViewEl.classList.remove('hidden');
+    allViewEl.classList.add('hidden');
+    btnSingle.classList.add('bg-rosegold', 'text-velvet');
+    btnSingle.classList.remove('text-champagne/75');
+    btnAll.classList.remove('bg-rosegold', 'text-velvet');
+    btnAll.classList.add('text-champagne/75');
+  });
+
+  btnAll.addEventListener('click', () => {
+    singleViewEl.classList.add('hidden');
+    allViewEl.classList.remove('hidden');
+    btnAll.classList.add('bg-rosegold', 'text-velvet');
+    btnAll.classList.remove('text-champagne/75');
+    btnSingle.classList.remove('bg-rosegold', 'text-velvet');
+    btnSingle.classList.add('text-champagne/75');
+  });
+
+  saveFavorites();
+  renderCategoryFilters();
+  renderQuote(0);
+  renderAllQuotes();
+
+  // Arka plan zarif uçuşan ışık parçacıkları
+  const particlesContainer = document.getElementById('particles-container');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 4;
+    p.style.width = `${size}px`;
+    p.style.height = `${size}px`;
+    p.style.left = `${Math.random() * 100}vw`;
+    p.style.animationDuration = `${Math.random() * 12 + 10}s`;
+    p.style.animationDelay = `${Math.random() * 10}s`;
+    particlesContainer.appendChild(p);
+  }
+</script>
+</body>
+</html>
